@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First thoughts: watch a tiny transformer learn</title>
+    <meta name="description" content="A transformer written from scratch learns in your browser while you watch where it looks." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 5 27 27M27 5 5 27M16 5v22' stroke='%23a8327a' stroke-width='3.5' stroke-linecap='round'/></svg>" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>First thoughts</h1>
+        <a href="https://github.com/BontoJamesRod/first-thoughts">Code</a>
+        <p>This is a small transformer, the kind of network behind chatbots. It knows nothing yet. Start the lesson and watch it work out where to look. Writing backwards takes a few seconds to learn, sorting about a minute, and adding a few minutes.</p>
+      </header>
+      <div class="bar">
+        <div id="tasks" role="group" aria-label="What to learn"></div>
+        <button id="go" class="primary">Start learning</button>
+      </div>
+      <section class="stage">
+        <label class="ask">Give it six digits <input id="digits" inputmode="numeric" autocomplete="off" maxlength="6" value="402917" /></label>
+        <svg id="mind" role="img"></svg>
+        <p id="verdict" role="status"></p>
+        <div class="legend"><span class="h0">First head</span><span class="h1">Second head</span><span id="layers" role="group" aria-label="Layer"></span></div>
+      </section>
+      <section class="time">
+        <label for="when">Go back to any moment of the lesson <output id="moment"></output></label>
+        <input type="range" id="when" min="0" max="0" value="0" disabled />
+        <svg id="progress" viewBox="0 0 900 150" role="img"></svg>
+      </section>
+      <section class="words">
+        <h2>What the lines mean</h2>
+        <p>The network writes its answer one digit at a time. For each one, attention decides which earlier digits to read. A thicker line means it is reading that digit more closely. There are two attention heads, and each can look somewhere different.</p>
+        <p>Before the lesson, the lines go everywhere. When it learns to write backwards, they cross over into an X, because the first answer needs the last digit. Nobody tells it that. It is only shown examples and how wrong each guess was.</p>
+        <p>One question in ten is kept out of the lesson, and the score uses only those. The network can't get them right by remembering.</p>
+      </section>
+    </main>
+  </body>
+</html>
